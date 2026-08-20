@@ -1,0 +1,50 @@
+{
+  "version": 4,
+  "model": "trusted-csp-keyed-bloom-filter-linkage",
+  "bloomFilter": {
+    "length": 1024,
+    "hashFunctions": 15,
+    "construction": "domain-separated HMAC-SHA256 double hashing",
+    "stepRequirement": "coprime with filter length"
+  },
+  "blockingKeys": ["contact_date", "sex"],
+  "candidateReduction": {
+    "ageEligibility": {
+      "construction": "domain-separated HMAC-SHA256 equality tokens",
+      "sourceWindows": {
+        "iCARE": 1,
+        "MINDD": 0
+      },
+      "rule": "retain when source token sets intersect; equivalent to absolute age difference <= 1"
+    }
+  },
+  "features": {
+    "age": {
+      "tokenizer": "exact",
+      "neighborWindow": 1,
+      "validRange": [0, 120]
+    },
+    "body_area": {
+      "tokenizer": "ngram",
+      "n": 2,
+      "padding": true
+    },
+    "urgency": {
+      "tokenizer": "exact"
+    },
+    "hour": {
+      "tokenizer": "exact"
+    }
+  },
+  "disclosure": {
+    "trustedCsp": [
+      "blocking keys and block sizes",
+      "both XOR shares and therefore the reconstructed Bloom filters",
+      "candidate-pair similarity scores"
+    ],
+    "dataHolders": [
+      "their own source data and Bloom filters",
+      "pseudonymous candidate identifiers and Dice scores"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE in the root .env file}
+    container_name: mainzelliste_db_mindd
+    environment:
+      POSTGRES_DB: mainzelliste
+      POSTGRES_USER: mainzelliste
+      POSTGRES_PASSWORD: ${MINDD_DB_PASSWORD:?Set MINDD_DB_PASSWORD in the root .env file}
+    volumes:
+      - ml_pgdata_mindd:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mainzelliste -d mainzelliste"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mainzelliste:
+    image: ${MAINZELLISTE_IMAGE:?Set MAINZELLISTE_IMAGE in the root .env file}
+    container_name: mainzelliste_mindd
+    ports:
+      - "8082:8080"
+    environment:
+      MAINZELLISTE_ADMIN_PASSWORD: ${MAINZELLISTE_ADMIN_PASSWORD:?Set MAINZELLISTE_ADMIN_PASSWORD in the root .env file}
+      ML_DB_PASS: ${MINDD_DB_PASSWORD:?Set MINDD_DB_PASSWORD in the root .env file}
+      ML_API_KEY: ${MINDD_MAINZELLISTE_API_KEY:?Set MINDD_MAINZELLISTE_API_KEY in the root .env file}
+      ML_DB_HOST: db
+      ML_DB_NAME: mainzelliste
+      ML_DB_USER: mainzelliste
+      CATALINA_OPTS: "-Dmainzelliste.config=/opt/mainzelliste/data/config/mainzelliste.conf"
+
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/usr/local/tomcat/bin/catalina.sh", "run"]
+    volumes:
+      - ./data:/opt/mainzelliste/data
+      - ./.runtime/mainzelliste.conf:/etc/mainzelliste/mainzelliste.conf:ro
+
+
+
+volumes:
+  ml_pgdata_mindd:

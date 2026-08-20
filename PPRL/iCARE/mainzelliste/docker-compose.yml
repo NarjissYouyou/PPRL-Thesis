@@ -1,0 +1,43 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:?Set POSTGRES_IMAGE in the root .env file}
+    container_name: mainzelliste_db_icare
+    environment:
+      POSTGRES_DB: mainzelliste
+      POSTGRES_USER: mainzelliste
+      POSTGRES_PASSWORD: ${ICARE_DB_PASSWORD:?Set ICARE_DB_PASSWORD in the root .env file}
+    volumes:
+      - ml_pgdata_icare:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mainzelliste -d mainzelliste"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mainzelliste:
+    image: ${MAINZELLISTE_IMAGE:?Set MAINZELLISTE_IMAGE in the root .env file}
+    container_name: mainzelliste_icare
+    ports:
+      - "8081:8080"
+    environment:
+      MAINZELLISTE_ADMIN_PASSWORD: ${MAINZELLISTE_ADMIN_PASSWORD:?Set MAINZELLISTE_ADMIN_PASSWORD in the root .env file}
+      ML_DB_PASS: ${ICARE_DB_PASSWORD:?Set ICARE_DB_PASSWORD in the root .env file}
+      ML_API_KEY: ${ICARE_MAINZELLISTE_API_KEY:?Set ICARE_MAINZELLISTE_API_KEY in the root .env file}
+      ML_DB_HOST: db
+      ML_DB_NAME: mainzelliste
+      ML_DB_USER: mainzelliste
+      CATALINA_OPTS: "-Dmainzelliste.config=/opt/mainzelliste/data/config/mainzelliste.conf"
+
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/usr/local/tomcat/bin/catalina.sh", "run"]
+    volumes:
+      - ./data:/opt/mainzelliste/data
+      - ./.runtime/mainzelliste.conf:/etc/mainzelliste/mainzelliste.conf:ro
+      - ./tomcat_conf/server.xml:/usr/local/tomcat/conf/server.xml:ro
+      - ./tomcat_conf/server.xml.ori:/usr/local/tomcat/conf/server.xml.ori:ro
+
+
+volumes:
+  ml_pgdata_icare:

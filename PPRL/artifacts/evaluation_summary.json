@@ -1,0 +1,104 @@
+{
+  "created_utc": "2026-07-15T11:34:58.657870+00:00",
+  "model": "trusted-csp-keyed-bloom-filter-linkage",
+  "security_boundary": {
+    "trusted_csp_reconstructs_filters": true,
+    "is_secure_mpc_against_csp": false,
+    "xor_role": "transport splitting only; both shares are disclosed to the CSP"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "clk_key_fingerprint": "0eaaa5b041e039ad",
+    "repetitions": 3
+  },
+  "cohort": {
+    "icare_records": 2033,
+    "mindd_records": 877,
+    "mindd_missing_gender": 5,
+    "mindd_missing_body_area": 121,
+    "mindd_missing_triage_title": 193,
+    "mindd_age_zero": 119,
+    "icare_missing_or_out_of_range_age": 1,
+    "mindd_missing_or_out_of_range_age": 0,
+    "icare_incomplete_date_sex_block_key": 0,
+    "mindd_incomplete_date_sex_block_key": 5,
+    "icare_urgency_counts": {
+      "Routine": 1669,
+      "Niet urgent": 217,
+      "Dringend": 130,
+      "Spoed": 16,
+      "Levensbedreigend": 1
+    }
+  },
+  "blocking": {
+    "all_possible_pairs": 1782941,
+    "date_sex_blocked_pairs": 51710,
+    "age_eligible_pairs": 2708,
+    "pairs_excluded_for_missing_age": 24,
+    "pairs_excluded_by_age_tolerance": 48978,
+    "common_blocks": 62,
+    "date_sex_reduction_fraction": 0.970997357736459,
+    "date_sex_reduction_factor": 34.47961709533939,
+    "final_reduction_fraction": 0.9984811611825629,
+    "final_reduction_factor": 658.3977104874446
+  },
+  "encoding": {
+    "length": 1024,
+    "hash_functions": 15,
+    "icare_mean_density": 0.17807158448106247,
+    "icare_density_sd": 0.04462702172262996,
+    "mindd_mean_density": 0.14055707490022806,
+    "mindd_density_sd": 0.0381978645404171
+  },
+  "functional_correctness": {
+    "pairs_checked": 2708,
+    "maximum_absolute_dice_difference": 0.0,
+    "exactly_equivalent": true,
+    "interpretation": "XOR splitting and CSP reconstruction do not change Dice on identical keyed filters."
+  },
+  "keyed_bloom_candidates": {
+    "threshold_counts": {
+      "0.50": 585,
+      "0.60": 457,
+      "0.70": 378,
+      "0.80": 225,
+      "0.85": 96,
+      "0.90": 50
+    },
+    "reported_threshold": 0.7,
+    "candidate_pairs": 378,
+    "unique_icare_records": 249,
+    "unique_mindd_records": 224,
+    "maximum_candidates_per_icare_record": 6,
+    "maximum_candidates_per_mindd_record": 6,
+    "pairs_with_age_difference_over_one": 0,
+    "maximum_age_difference": 1
+  },
+  "heuristic_comparison": {
+    "heuristic_threshold": 0.6,
+    "heuristic_candidates": 820,
+    "heuristic_comparisons": 51710,
+    "intersection": 346,
+    "union": 852,
+    "jaccard": 0.4061032863849765,
+    "first_only": 32,
+    "second_only": 474,
+    "interpretation": "Agreement between two different scoring rules; not accuracy and not ground truth."
+  },
+  "linkage_quality": {
+    "ground_truth_available": false,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "interpretation": "Candidate counts and cross-method overlap cannot establish linkage quality."
+  },
+  "local_timing_seconds": {
+    "encoding_once": 0.46810980000009295,
+    "trusted_csp_comparison_median": 0.020346100000097067,
+    "trusted_csp_comparison_min": 0.01990230000046722,
+    "trusted_csp_comparison_max": 0.022106299998995382,
+    "scope": "single-process implementation only; not network or MPC performance"
+  },
+  "total_evaluation_seconds": 8.878431700000874
+}

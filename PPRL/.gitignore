@@ -1,0 +1,50 @@
+# Secrets and runtime configuration
+.env
+**/.runtime/
+
+# Patient-level source data and linkage outputs
+iCARE/mainzelliste/data/*.csv
+MINDD/mainzelliste/data/*.csv
+prototype/**/data/*.csv
+*_results.csv
+my_results.csv
+artifacts/private/
+artifacts/deck_qa/
+artifacts/thesis_qa/
+artifacts/thesis_build.log
+
+# Local environments and caches
+.venv/
+.venv-1/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# LaTeX intermediates (the final thesis.pdf may be retained)
+*.aux
+*.bbl
+*.blg
+*.lof
+*.lot
+*.out
+*.toc
+*.log
+
+# Generated/vendor content
+node_modules/
+Anthropics/
+prototype/
+vendor/
+legacy-results/
+legacy-git-history/
+
+# Office temporary files
+~$*.docx
+~$*.pptx
+
+# Superseded manuscript/presentation exports
+thesis_PPRL_MPC_Healthcare.docx
+thesis_PPRL_MPC_Healthcare_v2.docx
+PPRL_Thesis_Presentation.pptx
+PPRL_Thesis_Defense.pptx
+PPRL_Thesis_Defense_v2.pptx

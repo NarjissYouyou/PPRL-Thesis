@@ -1,0 +1,9 @@
+pandas==3.0.1
+numpy==2.4.2
+bitarray==2.9.3
+requests==2.32.5
+openpyxl==3.1.5
+matplotlib==3.10.8
+python-docx==1.2.0
+lxml==6.0.2
+Pillow==12.1.1
